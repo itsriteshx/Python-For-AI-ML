@@ -1,4 +1,7 @@
-
+ 
+# ============================================================================
+# PART 1: BASIC FILE WRITING
+# ============================================================================
 
 # Case 1: If file is not present, it will be created
 f=open("sample.txt","w")
@@ -64,3 +67,54 @@ while True:
     else:
         print(data, end='')
 f.close()
+
+
+
+# ============================================================================
+# PART 3: CONTEXT MANAGER (WITH STATEMENT)
+# ============================================================================
+
+# With statement automatically closes the file after usage
+with open('sample1.txt', 'w') as f:
+    f.write('selmon bhai')
+ 
+# File is automatically closed, so this would cause error:
+# f.write('hello')  # Would fail
+ 
+# Reading with context manager
+with open('sample.txt', 'r') as f:
+    print(f.readline())
+ 
+# Moving within a file - reading chunks
+with open('sample.txt', 'r') as f:
+    print(f.read(10))
+    print(f.read(10))
+    print(f.read(10))
+    print(f.read(10))
+
+# Loading large files in memory efficiently using chunks
+big_L = ['hello world ' for i in range(1000)]
+with open('big.txt', 'w') as f:
+    f.writelines(big_L)
+ 
+with open('big.txt', 'r') as f:
+    chunk_size = 10
+    while len(f.read(chunk_size)) > 0:
+        print(f.read(chunk_size), end='***')
+        f.read(chunk_size)
+ 
+# seek() and tell() functions
+with open('sample.txt', 'r') as f:
+    f.seek(15)
+    print(f.read(10))
+    print(f.tell())
+    
+    print(f.read(10))
+    print(f.tell())
+ 
+# seek during write
+with open('sample.txt', 'w') as f:
+    f.write('Hello')
+    f.seek(0)
+    f.write('Xa')
+ 
