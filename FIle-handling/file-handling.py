@@ -19,3 +19,48 @@ f.close()
 f=open("sample.txt","w")
 f.write("salman Khan")
 f.close
+
+# Using append mode instead of write mode to add content without overwriting
+f=open("sample1.txt","a")
+f.write("\nI am fine")
+f.close()
+
+# Using writelines() to write multiple lines at once
+L = ['hello\n', 'hi\n', 'how are you\n', 'I am fine']
+f=open("sample.txt","w")
+f.writelines(L)
+f.close()
+
+
+
+# ============================================================================
+# PART 2: BASIC FILE READING
+# ============================================================================
+ # Reading entire file using read()
+f = open('sample.txt', 'r')
+s = f.read()
+print(s)
+f.close()
+ 
+
+# Reading up to n characters
+f = open('sample.txt', 'r')
+s = f.read(10)
+print(s)
+f.close()
+ 
+# Reading line by line using readline()
+f = open('sample.txt', 'r')
+print(f.readline(), end='')
+print(f.readline(), end='')
+f.close()
+ 
+# Reading entire file using readline() with loop
+f = open('sample.txt', 'r')
+while True:
+    data = f.readline()
+    if data == '':
+        break
+    else:
+        print(data, end='')
+f.close()
